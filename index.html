@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom & Bound | The Global Home Ecosystem</title>
+    
+    <!-- Bootstrap 5, Fonts, & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --bloom-orange: #FF6B35;
+            --bloom-rose: #F7C1BB;
+            --bloom-teal: #004E64;
+            --bg-cream: #FFFBF5;
+            --soft-gray: #F4F4F4;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-cream); font-family: 'Plus Jakarta Sans', sans-serif; color: var(--bloom-teal); }
+        h1, h2, h3, .nav-brand { font-family: 'Playfair Display', serif; }
+
+        /* --- Navigation --- */
+        .navbar { background: rgba(255, 251, 245, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+        /* --- User Guide Tooltip --- */
+        .guide-box {
+            background: var(--bloom-teal); color: white; padding: 15px 25px; border-radius: 15px;
+            font-size: 0.9rem; position: relative; margin-top: 20px; border-left: 5px solid var(--bloom-orange);
+        }
+
+        /* --- Color Palette Section --- */
+        .swatch { width: 100%; height: 120px; border-radius: 20px; margin-bottom: 15px; position: relative; transition: 0.3s; }
+        .swatch:hover { transform: scale(1.05); }
+        .swatch-label { font-weight: 800; font-size: 0.7rem; letter-spacing: 1px; }
+
+        /* --- Room Sections --- */
+        .room-card {
+            height: 600px; border-radius: 40px; overflow: hidden; position: relative; 
+            margin-bottom: 30px; border: none; cursor: pointer;
+        }
+        .room-card img { width: 100%; height: 100%; object-fit: cover; transition: 1.2s; }
+        .room-card:hover img { transform: scale(1.1); }
+        .room-overlay {
+            position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 40px; color: white;
+        }
+
+        /* --- Work Done Section --- */
+        .work-item { border-radius: 20px; overflow: hidden; background: white; transition: 0.4s; }
+        .work-item:hover { box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+        .stat-badge { background: var(--bloom-rose); padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; }
+
+        /* --- Creative Footer --- */
+        .footer-premium { background: var(--bloom-teal); color: white; padding: 100px 0 50px; border-radius: 80px 80px 0 0; }
+        .footer-link { color: rgba(255,255,255,0.6); text-decoration: none; transition: 0.3s; display: block; margin-bottom: 10px; }
+        .footer-link:hover { color: var(--bloom-orange); padding-left: 10px; }
+
+        .btn-bloom { background: var(--bloom-orange); color: white; padding: 15px 35px; border-radius: 50px; border: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">B<span style="color:var(--bloom-orange)">&</span>B</a>
+            <div class="collapse navbar-collapse justify-content-center">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#palette">Design Guide</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#rooms">Spaces</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#impact">Our Work</a></li>
+                </ul>
+            </div>
+            <a href="#impact" class="btn btn-bloom d-none d-lg-block">Start Project</a>
+        </div>
+    </nav>
+
+    <!-- Section: Home (Hero) -->
+    <section id="home" class="pt-5 mt-5">
+        <div class="container pt-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 animate__animated animate__fadeInLeft">
+                    <h1 class="display-1 fw-bold">The Art of <br><span class="text-muted">Living Well.</span></h1>
+                    <div class="guide-box">
+                        <strong>💡 How to use this site:</strong> Scroll down to explore our <i>Design Guide</i> for color inspiration, then dive into our <i>Spaces</i> to see room-specific products.
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1000" class="w-100 rounded-5 shadow-lg" alt="Main Home">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Color Palette (Interesting/New) -->
+    <section id="palette" class="py-5 my-5 bg-white">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-4">
+                    <h2 class="display-5 fw-bold mb-4">Our Signature <br> Palette 2026</h2>
+                    <p class="text-muted">We use psychology-backed tones to ensure your home promotes serotonin and rest. Click a color to see its mood profile.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="swatch" style="background: #004E64;"></div>
+                            <span class="swatch-label">DEEP TEAL (Stability)</span>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="swatch" style="background: #FF6B35;"></div>
+                            <span class="swatch-label">VITAL ORANGE (Energy)</span>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="swatch" style="background: #F7C1BB;"></div>
+                            <span class="swatch-label">SOFT ROSE (Empathy)</span>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="swatch" style="background: #FFFBF5;"></div>
+                            <span class="swatch-label">PURE CREAM (Clarity)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Room Explorer (The Big Section) -->
+    <section id="rooms" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold">Explore by Space</h2>
+                <p>Click a room to see our curated inventory and design philosophy.</p>
+            </div>
+            <div class="row">
+                <!-- Living Room -->
+                <div class="col-lg-8">
+                    <div class="room-card animate__animated animate__fadeIn">
+                        <img src="https://images.unsplash.com/photo-1583847268964-b28dc2f51ac9?auto=format&fit=crop&q=80&w=1200" alt="Living">
+                        <div class="room-overlay">
+                            <span class="stat-badge mb-2 w-auto d-inline-block" style="width: fit-content;">01. GATHERING</span>
+                            <h2 class="display-4 fw-bold">The Living Canvas</h2>
+                            <p>Modular sofas and light-play textures designed for family connection.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Kitchen -->
+                <div class="col-lg-4">
+                    <div class="room-card">
+                        <img src="https://images.unsplash.com/photo-1556911223-e4520288df80?auto=format&fit=crop&q=80&w=800" alt="Kitchen">
+                        <div class="room-overlay">
+                            <h3 class="fw-bold">Culinary Soul</h3>
+                            <p>Where functionality meets high-end warmth.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bedroom -->
+                <div class="col-lg-4">
+                    <div class="room-card">
+                        <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&q=80&w=800" alt="Bedroom">
+                        <div class="room-overlay">
+                            <h3 class="fw-bold">The Sanctuary</h3>
+                            <p>Circadian-friendly lighting and organic linens.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Workspace -->
+                <div class="col-lg-8">
+                    <div class="room-card">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=1200" alt="Office">
+                        <div class="room-overlay">
+                            <h3 class="fw-bold">The Flow State Office</h3>
+                            <p>Ergonomic luxury that fuels deep work and creativity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Work Done (Proof) -->
+    <section id="impact" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row mb-5 align-items-end">
+                <div class="col-lg-6">
+                    <h2 class="display-4 fw-bold">Our Global Footprint</h2>
+                    <p class="text-muted">Real homes. Real transformations. From London lofts to Tokyo studios.</p>
+                </div>
+                <div class="col-lg-6 text-lg-end">
+                    <h1 class="display-2 fw-bold text-muted opacity-25">14,200+ Projects</h1>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="work-item p-4">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=600" class="w-100 rounded-4 mb-3" alt="Project">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="fw-bold mb-0">Manhattan Loft</h5>
+                            <span class="stat-badge">Full Reno</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="work-item p-4">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=600" class="w-100 rounded-4 mb-3" alt="Project">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="fw-bold mb-0">Berlin Studio</h5>
+                            <span class="stat-badge">Eco-Fit</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="work-item p-4">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600" class="w-100 rounded-4 mb-3" alt="Project">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="fw-bold mb-0">Napa Villa</h5>
+                            <span class="stat-badge">Lighting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <h2 class="fw-bold mb-4">B<span style="color:var(--bloom-orange)">&</span>B</h2>
+                    <p class="opacity-75">We don't just sell furniture. We engineer the environment where your best memories will happen. Built on love, designed for life.</p>
+                </div>
+                <div class="col-lg-2 offset-lg-1">
+                    <h6 class="fw-bold mb-4">Company</h6>
+                    <a href="#" class="footer-link">The Story</a>
+                    <a href="#" class="footer-link">Sustainability</a>
+                    <a href="#" class="footer-link">Careers</a>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold mb-4">Support</h6>
+                    <a href="#" class="footer-link">Track Order</a>
+                    <a href="#" class="footer-link">White Glove Delivery</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold mb-4">Join our World</h6>
+                    <div class="input-group">
+                        <input type="text" class="form-control bg-transparent border-secondary text-white p-3" placeholder="Email">
+                        <button class="btn btn-bloom">Go</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5 pt-5 border-top border-secondary text-center opacity-50">
+                <p>&copy; 2026 Bloom & Bound Global Ecosystem. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
